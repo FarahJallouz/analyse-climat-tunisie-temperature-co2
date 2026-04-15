@@ -56,7 +56,6 @@ projet R/
 ### Corrélation CO2
 ![CO2](results/correlation_co2.png)
 
-> Remarque : si les images ne sont pas encore exportées, ajoute-les dans `results/`.
 
 ## ▶️ Exécution
 
