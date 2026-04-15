@@ -1,0 +1,894 @@
+% Options for packages loaded elsewhere
+\PassOptionsToPackage{unicode}{hyperref}
+\PassOptionsToPackage{hyphens}{url}
+\documentclass[
+]{article}
+\usepackage{xcolor}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb}
+\setcounter{secnumdepth}{-\maxdimen} % remove section numbering
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage[utf8]{inputenc}
+  \usepackage{textcomp} % provide euro and other symbols
+\else % if luatex or xetex
+  \usepackage{unicode-math} % this also loads fontspec
+  \defaultfontfeatures{Scale=MatchLowercase}
+  \defaultfontfeatures[\rmfamily]{Ligatures=TeX,Scale=1}
+\fi
+\usepackage{lmodern}
+\ifPDFTeX\else
+  % xetex/luatex font selection
+\fi
+% Use upquote if available, for straight quotes in verbatim environments
+\IfFileExists{upquote.sty}{\usepackage{upquote}}{}
+\IfFileExists{microtype.sty}{% use microtype if available
+  \usepackage[]{microtype}
+  \UseMicrotypeSet[protrusion]{basicmath} % disable protrusion for tt fonts
+}{}
+\makeatletter
+\@ifundefined{KOMAClassName}{% if non-KOMA class
+  \IfFileExists{parskip.sty}{%
+    \usepackage{parskip}
+  }{% else
+    \setlength{\parindent}{0pt}
+    \setlength{\parskip}{6pt plus 2pt minus 1pt}}
+}{% if KOMA class
+  \KOMAoptions{parskip=half}}
+\makeatother
+\usepackage{color}
+\usepackage{fancyvrb}
+\newcommand{\VerbBar}{|}
+\newcommand{\VERB}{\Verb[commandchars=\\\{\}]}
+\DefineVerbatimEnvironment{Highlighting}{Verbatim}{commandchars=\\\{\}}
+% Add ',fontsize=\small' for more characters per line
+\usepackage{framed}
+\definecolor{shadecolor}{RGB}{248,248,248}
+\newenvironment{Shaded}{\begin{snugshade}}{\end{snugshade}}
+\newcommand{\AlertTok}[1]{\textcolor[rgb]{0.94,0.16,0.16}{#1}}
+\newcommand{\AnnotationTok}[1]{\textcolor[rgb]{0.56,0.35,0.01}{\textbf{\textit{#1}}}}
+\newcommand{\AttributeTok}[1]{\textcolor[rgb]{0.13,0.29,0.53}{#1}}
+\newcommand{\BaseNTok}[1]{\textcolor[rgb]{0.00,0.00,0.81}{#1}}
+\newcommand{\BuiltInTok}[1]{#1}
+\newcommand{\CharTok}[1]{\textcolor[rgb]{0.31,0.60,0.02}{#1}}
+\newcommand{\CommentTok}[1]{\textcolor[rgb]{0.56,0.35,0.01}{\textit{#1}}}
+\newcommand{\CommentVarTok}[1]{\textcolor[rgb]{0.56,0.35,0.01}{\textbf{\textit{#1}}}}
+\newcommand{\ConstantTok}[1]{\textcolor[rgb]{0.56,0.35,0.01}{#1}}
+\newcommand{\ControlFlowTok}[1]{\textcolor[rgb]{0.13,0.29,0.53}{\textbf{#1}}}
+\newcommand{\DataTypeTok}[1]{\textcolor[rgb]{0.13,0.29,0.53}{#1}}
+\newcommand{\DecValTok}[1]{\textcolor[rgb]{0.00,0.00,0.81}{#1}}
+\newcommand{\DocumentationTok}[1]{\textcolor[rgb]{0.56,0.35,0.01}{\textbf{\textit{#1}}}}
+\newcommand{\ErrorTok}[1]{\textcolor[rgb]{0.64,0.00,0.00}{\textbf{#1}}}
+\newcommand{\ExtensionTok}[1]{#1}
+\newcommand{\FloatTok}[1]{\textcolor[rgb]{0.00,0.00,0.81}{#1}}
+\newcommand{\FunctionTok}[1]{\textcolor[rgb]{0.13,0.29,0.53}{\textbf{#1}}}
+\newcommand{\ImportTok}[1]{#1}
+\newcommand{\InformationTok}[1]{\textcolor[rgb]{0.56,0.35,0.01}{\textbf{\textit{#1}}}}
+\newcommand{\KeywordTok}[1]{\textcolor[rgb]{0.13,0.29,0.53}{\textbf{#1}}}
+\newcommand{\NormalTok}[1]{#1}
+\newcommand{\OperatorTok}[1]{\textcolor[rgb]{0.81,0.36,0.00}{\textbf{#1}}}
+\newcommand{\OtherTok}[1]{\textcolor[rgb]{0.56,0.35,0.01}{#1}}
+\newcommand{\PreprocessorTok}[1]{\textcolor[rgb]{0.56,0.35,0.01}{\textit{#1}}}
+\newcommand{\RegionMarkerTok}[1]{#1}
+\newcommand{\SpecialCharTok}[1]{\textcolor[rgb]{0.81,0.36,0.00}{\textbf{#1}}}
+\newcommand{\SpecialStringTok}[1]{\textcolor[rgb]{0.31,0.60,0.02}{#1}}
+\newcommand{\StringTok}[1]{\textcolor[rgb]{0.31,0.60,0.02}{#1}}
+\newcommand{\VariableTok}[1]{\textcolor[rgb]{0.00,0.00,0.00}{#1}}
+\newcommand{\VerbatimStringTok}[1]{\textcolor[rgb]{0.31,0.60,0.02}{#1}}
+\newcommand{\WarningTok}[1]{\textcolor[rgb]{0.56,0.35,0.01}{\textbf{\textit{#1}}}}
+\usepackage{graphicx}
+\makeatletter
+\newsavebox\pandoc@box
+\newcommand*\pandocbounded[1]{% scales image to fit in text height/width
+  \sbox\pandoc@box{#1}%
+  \Gscale@div\@tempa{\textheight}{\dimexpr\ht\pandoc@box+\dp\pandoc@box\relax}%
+  \Gscale@div\@tempb{\linewidth}{\wd\pandoc@box}%
+  \ifdim\@tempb\p@<\@tempa\p@\let\@tempa\@tempb\fi% select the smaller of both
+  \ifdim\@tempa\p@<\p@\scalebox{\@tempa}{\usebox\pandoc@box}%
+  \else\usebox{\pandoc@box}%
+  \fi%
+}
+% Set default figure placement to htbp
+\def\fps@figure{htbp}
+\makeatother
+\setlength{\emergencystretch}{3em} % prevent overfull lines
+\providecommand{\tightlist}{%
+  \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\usepackage{booktabs}
+\usepackage{longtable}
+\usepackage{array}
+\usepackage{multirow}
+\usepackage{wrapfig}
+\usepackage{float}
+\usepackage{colortbl}
+\usepackage{pdflscape}
+\usepackage{tabu}
+\usepackage{threeparttable}
+\usepackage{threeparttablex}
+\usepackage[normalem]{ulem}
+\usepackage{makecell}
+\usepackage{xcolor}
+\usepackage{bookmark}
+\IfFileExists{xurl.sty}{\usepackage{xurl}}{} % add URL line breaks if available
+\urlstyle{same}
+\hypersetup{
+  pdftitle={Analyse du Changement Climatique en Tunisie (1975-2025)},
+  pdfauthor={Farah Jallouz},
+  hidelinks,
+  pdfcreator={LaTeX via pandoc}}
+
+\title{Analyse du Changement Climatique en Tunisie (1975-2025)}
+\author{Farah Jallouz}
+\date{2025-12-05}
+
+\begin{document}
+\maketitle
+
+{
+\setcounter{tocdepth}{2}
+\tableofcontents
+}
+\section{Introduction}\label{introduction}
+
+\subsection{Contexte}\label{contexte}
+
+Le changement climatique est l'un des défis majeurs de notre époque.
+L'augmentation des concentrations de gaz à effet de serre, notamment le
+dioxyde de carbone (CO2), est largement reconnue comme le principal
+moteur du réchauffement global. La région méditerranéenne, et la Tunisie
+en particulier, est identifiée comme un ``hotspot'' du changement
+climatique, vulnérable à la hausse des températures.
+
+\subsection{Objectifs}\label{objectifs}
+
+Cette analyse vise à explorer l'évolution des températures en Tunisie
+sur une période de 50 ans (1975-2025) et à mettre en relation ces
+variations avec l'évolution de la concentration atmosphérique de CO2.
+Nous allons :
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\item
+  Importer et nettoyer des données brutes de température et de CO2.
+\item
+  Effectuer des manipulations de données pour extraire des tendances.
+\item
+  Visualiser les changements, notamment à travers une comparaison
+  décennale.
+\item
+  Analyser statistiquement la relation entre température et CO2.
+\end{enumerate}
+
+\section{Importation et Préparation des
+Données}\label{importation-et-pruxe9paration-des-donnuxe9es}
+
+Nous commençons par charger les bibliothèques nécessaires à notre
+analyse. Nous utiliserons principalement \texttt{tidyverse} pour la
+manipulation et la visualisation.
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\CommentTok{\# Chargement des packages}
+\FunctionTok{library}\NormalTok{(ncdf4) }\CommentTok{\# pour l\textquotesingle{}importation des données}
+\FunctionTok{library}\NormalTok{(tidyverse) }\CommentTok{\# Pour la manipulation de données et ggplot2}
+\FunctionTok{library}\NormalTok{(lubridate) }\CommentTok{\# Pour la gestion facile des dates}
+\FunctionTok{library}\NormalTok{(scales) }\CommentTok{\# Pour le formatage des axes graphiques}
+\FunctionTok{library}\NormalTok{(viridis) }\CommentTok{\# Pour des palettes de couleurs}
+\FunctionTok{library}\NormalTok{(knitr) }\CommentTok{\# Pour l\textquotesingle{}affichage de tableaux}
+\FunctionTok{library}\NormalTok{(kableExtra) }\CommentTok{\# Pour améliorer le style des tableaux}
+\FunctionTok{library}\NormalTok{(ggthemes) }\CommentTok{\# Pour des thèmes graphiques}
+
+\CommentTok{\# Définition d\textquotesingle{}un thème personnalisé pour les graphiques}
+\NormalTok{theme\_climate }\OtherTok{\textless{}{-}} \FunctionTok{theme\_minimal}\NormalTok{(}\AttributeTok{base\_size =} \DecValTok{12}\NormalTok{) }\SpecialCharTok{+}
+  \FunctionTok{theme}\NormalTok{(}
+    \AttributeTok{plot.title =} \FunctionTok{element\_text}\NormalTok{(}\AttributeTok{face =} \StringTok{"bold"}\NormalTok{, }\AttributeTok{size =} \DecValTok{16}\NormalTok{, }\AttributeTok{color =} \StringTok{"\#2c3e50"}\NormalTok{, }\AttributeTok{margin =} \FunctionTok{margin}\NormalTok{(}\AttributeTok{b =} \DecValTok{10}\NormalTok{)),}
+    \AttributeTok{plot.subtitle =} \FunctionTok{element\_text}\NormalTok{(}\AttributeTok{size =} \DecValTok{12}\NormalTok{, }\AttributeTok{color =} \StringTok{"\#7f8c8d"}\NormalTok{, }\AttributeTok{margin =} \FunctionTok{margin}\NormalTok{(}\AttributeTok{b =} \DecValTok{20}\NormalTok{)),}
+    \AttributeTok{plot.caption =} \FunctionTok{element\_text}\NormalTok{(}\AttributeTok{size =} \DecValTok{8}\NormalTok{, }\AttributeTok{color =} \StringTok{"\#95a5a6"}\NormalTok{, }\AttributeTok{face =} \StringTok{"italic"}\NormalTok{),}
+    \AttributeTok{axis.title =} \FunctionTok{element\_text}\NormalTok{(}\AttributeTok{face =} \StringTok{"bold"}\NormalTok{, }\AttributeTok{size =} \DecValTok{10}\NormalTok{, }\AttributeTok{color =} \StringTok{"\#34495e"}\NormalTok{),}
+    \AttributeTok{axis.text =} \FunctionTok{element\_text}\NormalTok{(}\AttributeTok{color =} \StringTok{"\#2c3e50"}\NormalTok{),}
+    \AttributeTok{legend.position =} \StringTok{"bottom"}\NormalTok{,}
+    \AttributeTok{legend.title =} \FunctionTok{element\_text}\NormalTok{(}\AttributeTok{face =} \StringTok{"bold"}\NormalTok{),}
+    \AttributeTok{panel.grid.minor =} \FunctionTok{element\_blank}\NormalTok{(),}
+    \AttributeTok{panel.grid.major =} \FunctionTok{element\_line}\NormalTok{(}\AttributeTok{color =} \StringTok{"\#ecf0f1"}\NormalTok{, }\AttributeTok{size =} \FloatTok{0.5}\NormalTok{),}
+    \AttributeTok{plot.background =} \FunctionTok{element\_rect}\NormalTok{(}\AttributeTok{fill =} \StringTok{"white"}\NormalTok{, }\AttributeTok{color =} \ConstantTok{NA}\NormalTok{),}
+    \AttributeTok{panel.background =} \FunctionTok{element\_rect}\NormalTok{(}\AttributeTok{fill =} \StringTok{"white"}\NormalTok{, }\AttributeTok{color =} \ConstantTok{NA}\NormalTok{)}
+\NormalTok{  )}
+\end{Highlighting}
+\end{Shaded}
+
+\subsection{Importation des Datasets}\label{importation-des-datasets}
+
+Nous disposons de deux jeux de données :
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\item
+  \texttt{temp.nc} : Données quotidiennes de température (grille
+  spatiale).
+\item
+  \texttt{co2\_daily\_mlo.csv} : Données quotidiennes de concentration
+  de CO2 (Mauna Loa).
+\end{enumerate}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\CommentTok{\# Importation des températures}
+\CommentTok{\# Open file}
+\NormalTok{nc }\OtherTok{\textless{}{-}} \FunctionTok{nc\_open}\NormalTok{(}\StringTok{"C:/Users/Asus/OneDrive/Desktop/projet R/temp.nc"}\NormalTok{)}
+\CommentTok{\# Extract dimensions}
+\NormalTok{lon }\OtherTok{\textless{}{-}}\NormalTok{ nc}\SpecialCharTok{$}\NormalTok{dim}\SpecialCharTok{$}\NormalTok{longitude}\SpecialCharTok{$}\NormalTok{vals}
+\NormalTok{lat }\OtherTok{\textless{}{-}}\NormalTok{ nc}\SpecialCharTok{$}\NormalTok{dim}\SpecialCharTok{$}\NormalTok{latitude}\SpecialCharTok{$}\NormalTok{vals}
+\NormalTok{time }\OtherTok{\textless{}{-}}\NormalTok{ nc}\SpecialCharTok{$}\NormalTok{dim}\SpecialCharTok{$}\NormalTok{valid\_time}\SpecialCharTok{$}\NormalTok{vals}
+\CommentTok{\# Convert time to DateTime}
+\NormalTok{time\_units }\OtherTok{\textless{}{-}}\NormalTok{ nc}\SpecialCharTok{$}\NormalTok{dim}\SpecialCharTok{$}\NormalTok{valid\_time}\SpecialCharTok{$}\NormalTok{units }\CommentTok{\# "seconds since 1970{-}01{-}01"}
+\NormalTok{dates }\OtherTok{\textless{}{-}} \FunctionTok{as.POSIXct}\NormalTok{(time, }\AttributeTok{origin =} \StringTok{"1970{-}01{-}01"}\NormalTok{, }\AttributeTok{tz =} \StringTok{"UTC"}\NormalTok{)}
+\CommentTok{\# Extract t2m}
+\NormalTok{t2m }\OtherTok{\textless{}{-}} \FunctionTok{ncvar\_get}\NormalTok{(nc, }\StringTok{"t2m"}\NormalTok{) }\CommentTok{\# array: 21 × 33 × 18584}
+\FunctionTok{nc\_close}\NormalTok{(nc)}
+\CommentTok{\# Build tidy grid}
+\NormalTok{df }\OtherTok{\textless{}{-}} \FunctionTok{expand.grid}\NormalTok{(}
+  \AttributeTok{lon =}\NormalTok{ lon,}
+  \AttributeTok{lat =}\NormalTok{ lat,}
+  \AttributeTok{time =}\NormalTok{ dates}
+\NormalTok{)}
+\CommentTok{\# Flatten t2m and attach}
+\NormalTok{df}\SpecialCharTok{$}\NormalTok{t2m }\OtherTok{\textless{}{-}} \FunctionTok{as.vector}\NormalTok{(t2m)}
+\CommentTok{\# Convert to tibble}
+\NormalTok{temp\_raw }\OtherTok{\textless{}{-}} \FunctionTok{as\_tibble}\NormalTok{(df)}
+
+\CommentTok{\# Importation du CO2}
+\CommentTok{\# Le fichier contient des commentaires commençant par \#, nous les ignorons}
+\NormalTok{co2\_raw }\OtherTok{\textless{}{-}} \FunctionTok{read\_csv}\NormalTok{(}\StringTok{"co2\_daily\_mlo.csv"}\NormalTok{,}
+  \AttributeTok{comment =} \StringTok{"\#"}\NormalTok{,}
+  \AttributeTok{col\_names =} \FunctionTok{c}\NormalTok{(}\StringTok{"year"}\NormalTok{, }\StringTok{"month"}\NormalTok{, }\StringTok{"day"}\NormalTok{, }\StringTok{"decimal\_date"}\NormalTok{, }\StringTok{"co2\_ppm"}\NormalTok{, }\StringTok{"other\_col"}\NormalTok{)}
+\NormalTok{)}
+\CommentTok{\# Aperçu des données brutes}
+\FunctionTok{cat}\NormalTok{(}\StringTok{"Dimensions des données de température:"}\NormalTok{, }\FunctionTok{dim}\NormalTok{(temp\_raw), }\StringTok{"}\SpecialCharTok{\textbackslash{}n}\StringTok{"}\NormalTok{)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+## Dimensions des données de température: 12878712 4
+\end{verbatim}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{cat}\NormalTok{(}\StringTok{"Dimensions des données de CO2:"}\NormalTok{, }\FunctionTok{dim}\NormalTok{(co2\_raw), }\StringTok{"}\SpecialCharTok{\textbackslash{}n}\StringTok{"}\NormalTok{)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+## Dimensions des données de CO2: 15774 5
+\end{verbatim}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{head}\NormalTok{(temp\_raw)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+## # A tibble: 6 x 4
+##         lon       lat time                  t2m
+##   <dbl[1d]> <dbl[1d]> <dttm[1d]>          <dbl>
+## 1      7           38 1975-01-01 00:00:00  286.
+## 2      7.25        38 1975-01-01 00:00:00  286.
+## 3      7.5         38 1975-01-01 00:00:00  286.
+## 4      7.75        38 1975-01-01 00:00:00  286.
+## 5      8           38 1975-01-01 00:00:00  286.
+## 6      8.25        38 1975-01-01 00:00:00  286.
+\end{verbatim}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{head}\NormalTok{(co2\_raw)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+## # A tibble: 6 x 5
+##    year month   day decimal_date co2_ppm
+##   <dbl> <dbl> <dbl>        <dbl>   <dbl>
+## 1  1974     5    19        1974.    333.
+## 2  1974     5    20        1974.    334.
+## 3  1974     5    21        1974.    334.
+## 4  1974     5    22        1974.    333.
+## 5  1974     5    23        1974.    333.
+## 6  1974     5    26        1974.    333.
+\end{verbatim}
+
+\section{Nettoyage et Traitement des
+Données}\label{nettoyage-et-traitement-des-donnuxe9es}
+
+\subsection{Traitement des
+Températures}\label{traitement-des-tempuxe9ratures}
+
+Le fichier de température contient des données spatiales
+(latitude/longitude). Pour obtenir une série temporelle représentative
+de la Tunisie globale, nous allons moyenner les températures
+spatialement pour chaque jour. De plus, la température est en Kelvin et
+doit être convertie en Celsius.
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{temp\_clean }\OtherTok{\textless{}{-}}\NormalTok{ temp\_raw }\SpecialCharTok{\%\textgreater{}\%}
+  \CommentTok{\# 1. Conversion de la date}
+  \FunctionTok{mutate}\NormalTok{(}\AttributeTok{date =} \FunctionTok{as.Date}\NormalTok{(time)) }\SpecialCharTok{\%\textgreater{}\%}
+  \CommentTok{\# 2. Moyenne par jour sur toutes les coordonnées}
+  \FunctionTok{group\_by}\NormalTok{(date) }\SpecialCharTok{\%\textgreater{}\%}
+  \FunctionTok{summarise}\NormalTok{(}\AttributeTok{t2m\_kelvin =} \FunctionTok{mean}\NormalTok{(t2m, }\AttributeTok{na.rm =} \ConstantTok{TRUE}\NormalTok{)) }\SpecialCharTok{\%\textgreater{}\%}
+  \FunctionTok{ungroup}\NormalTok{() }\SpecialCharTok{\%\textgreater{}\%}
+  \CommentTok{\# 3. Conversion Kelvin {-}\textgreater{} Celsius}
+  \FunctionTok{mutate}\NormalTok{(}\AttributeTok{temp\_c =}\NormalTok{ t2m\_kelvin }\SpecialCharTok{{-}} \FloatTok{273.15}\NormalTok{) }\SpecialCharTok{\%\textgreater{}\%}
+  \CommentTok{\# 4. Création de variables temporelles}
+  \FunctionTok{mutate}\NormalTok{(}
+    \AttributeTok{year =} \FunctionTok{year}\NormalTok{(date),}
+    \AttributeTok{month =} \FunctionTok{month}\NormalTok{(date),}
+    \AttributeTok{day =} \FunctionTok{day}\NormalTok{(date),}
+    \AttributeTok{day\_of\_year =} \FunctionTok{yday}\NormalTok{(date),}
+    \CommentTok{\# Création de la variable décennie (ex: 1980{-}1989 {-}\textgreater{} "1980s")}
+    \AttributeTok{decade =} \FunctionTok{floor}\NormalTok{(year }\SpecialCharTok{/} \DecValTok{10}\NormalTok{) }\SpecialCharTok{*} \DecValTok{10}\NormalTok{,}
+    \AttributeTok{decade\_label =} \FunctionTok{paste0}\NormalTok{(decade, }\StringTok{"s"}\NormalTok{),}
+    \CommentTok{\# Création de la variable saison}
+    \AttributeTok{season =} \FunctionTok{case\_when}\NormalTok{(}
+\NormalTok{      month }\SpecialCharTok{\%in\%} \FunctionTok{c}\NormalTok{(}\DecValTok{12}\NormalTok{, }\DecValTok{1}\NormalTok{, }\DecValTok{2}\NormalTok{) }\SpecialCharTok{\textasciitilde{}} \StringTok{"Hiver"}\NormalTok{,}
+\NormalTok{      month }\SpecialCharTok{\%in\%} \FunctionTok{c}\NormalTok{(}\DecValTok{3}\NormalTok{, }\DecValTok{4}\NormalTok{, }\DecValTok{5}\NormalTok{) }\SpecialCharTok{\textasciitilde{}} \StringTok{"Printemps"}\NormalTok{,}
+\NormalTok{      month }\SpecialCharTok{\%in\%} \FunctionTok{c}\NormalTok{(}\DecValTok{6}\NormalTok{, }\DecValTok{7}\NormalTok{, }\DecValTok{8}\NormalTok{) }\SpecialCharTok{\textasciitilde{}} \StringTok{"Été"}\NormalTok{,}
+\NormalTok{      month }\SpecialCharTok{\%in\%} \FunctionTok{c}\NormalTok{(}\DecValTok{9}\NormalTok{, }\DecValTok{10}\NormalTok{, }\DecValTok{11}\NormalTok{) }\SpecialCharTok{\textasciitilde{}} \StringTok{"Automne"}
+\NormalTok{    )}
+\NormalTok{  ) }\SpecialCharTok{\%\textgreater{}\%}
+  \CommentTok{\# Ordonner les saisons pour les graphiques}
+  \FunctionTok{mutate}\NormalTok{(}\AttributeTok{season =} \FunctionTok{factor}\NormalTok{(season, }\AttributeTok{levels =} \FunctionTok{c}\NormalTok{(}\StringTok{"Hiver"}\NormalTok{, }\StringTok{"Printemps"}\NormalTok{, }\StringTok{"Été"}\NormalTok{, }\StringTok{"Automne"}\NormalTok{)))}
+\CommentTok{\# Vérification}
+\FunctionTok{glimpse}\NormalTok{(temp\_clean)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+## Rows: 18,584
+## Columns: 10
+## $ date         <date[1d]> <Date[26]>
+## $ t2m_kelvin   <dbl> 280.2865, 279.5986, 280.3084, 280.0502, 280.2249, 28~
+## $ temp_c       <dbl> 7.136476, 6.448561, 7.158441, 6.900202, 7.074943, 6.95172~
+## $ year         <dbl> 1975, 1975, 1975, 1975, 1975, 1975, 1975, 1975, 1975, 197~
+## $ month        <dbl> 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, ~
+## $ day          <int> 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17~
+## $ day_of_year  <dbl> 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17~
+## $ decade       <dbl> 1970, 1970, 1970, 1970, 1970, 1970, 1970, 1970, 1970, 197~
+## $ decade_label <chr> "1970s", "1970s", "1970s", "1970s", "1970s", "1970s", "19~
+## $ season       <fct> Hiver, Hiver, Hiver, Hiver, Hiver, Hiver, Hiver, Hiver, H~
+\end{verbatim}
+
+\subsection{Traitement du CO2}\label{traitement-du-co2}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{co2\_clean }\OtherTok{\textless{}{-}}\NormalTok{ co2\_raw }\SpecialCharTok{\%\textgreater{}\%}
+  \CommentTok{\# 1. Reconstruction de la date}
+  \FunctionTok{mutate}\NormalTok{(}\AttributeTok{date =} \FunctionTok{make\_date}\NormalTok{(year, month, day)) }\SpecialCharTok{\%\textgreater{}\%}
+  \CommentTok{\# 2. Sélection et renommage des colonnes}
+  \FunctionTok{select}\NormalTok{(date, co2\_ppm) }\SpecialCharTok{\%\textgreater{}\%}
+  \CommentTok{\# 3. Gestion des valeurs manquantes standards}
+  \FunctionTok{mutate}\NormalTok{(}\AttributeTok{co2\_ppm =} \FunctionTok{ifelse}\NormalTok{(co2\_ppm }\SpecialCharTok{\textless{}} \DecValTok{0}\NormalTok{, }\ConstantTok{NA}\NormalTok{, co2\_ppm)) }\SpecialCharTok{\%\textgreater{}\%}
+  \CommentTok{\# 4. Filtrage pour la période d\textquotesingle{}intérêt (1975{-}2025)}
+  \FunctionTok{filter}\NormalTok{(}\FunctionTok{year}\NormalTok{(date) }\SpecialCharTok{\textgreater{}=} \DecValTok{1975} \SpecialCharTok{\&} \FunctionTok{year}\NormalTok{(date) }\SpecialCharTok{\textless{}=} \DecValTok{2025}\NormalTok{)}
+\FunctionTok{glimpse}\NormalTok{(co2\_clean)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+## Rows: 15,587
+## Columns: 2
+## $ date    <date> 1975-01-01, 1975-01-02, 1975-01-03, 1975-01-04, 1975-01-05, 1~
+## $ co2_ppm <dbl> 330.39, 330.17, 330.65, 330.77, 330.66, 330.33, 330.51, 330.43~
+\end{verbatim}
+
+\subsection{Fusion des Données}\label{fusion-des-donnuxe9es}
+
+Nous allons joindre les deux jeux de données sur la base de la date.
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{meteo\_data }\OtherTok{\textless{}{-}}\NormalTok{ temp\_clean }\SpecialCharTok{\%\textgreater{}\%}
+  \FunctionTok{left\_join}\NormalTok{(co2\_clean, }\AttributeTok{by =} \StringTok{"date"}\NormalTok{) }\SpecialCharTok{\%\textgreater{}\%}
+  \FunctionTok{filter}\NormalTok{(year }\SpecialCharTok{\textgreater{}=} \DecValTok{1975} \SpecialCharTok{\&}\NormalTok{ year }\SpecialCharTok{\textless{}=} \DecValTok{2025}\NormalTok{)}
+\FunctionTok{summary}\NormalTok{(meteo\_data)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+##       date              t2m_kelvin        temp_c            year     
+##  Min.   :1975-01-01   Min.   :275.7   Min.   : 2.566   Min.   :1975  
+##  1st Qu.:1987-09-20   1st Qu.:285.0   1st Qu.:11.844   1st Qu.:1987  
+##  Median :2000-06-09   Median :290.6   Median :17.479   Median :2000  
+##  Mean   :2000-06-09   Mean   :290.8   Mean   :17.688   Mean   :2000  
+##  3rd Qu.:2013-02-27   3rd Qu.:296.7   3rd Qu.:23.599   3rd Qu.:2013  
+##  Max.   :2025-11-17   Max.   :305.9   Max.   :32.724   Max.   :2025  
+##                                                                      
+##      month             day         day_of_year        decade    
+##  Min.   : 1.000   Min.   : 1.00   Min.   :  1.0   Min.   :1970  
+##  1st Qu.: 4.000   1st Qu.: 8.00   1st Qu.: 92.0   1st Qu.:1980  
+##  Median : 7.000   Median :16.00   Median :183.0   Median :2000  
+##  Mean   : 6.511   Mean   :15.72   Mean   :182.7   Mean   :1995  
+##  3rd Qu.:10.000   3rd Qu.:23.00   3rd Qu.:274.0   3rd Qu.:2010  
+##  Max.   :12.000   Max.   :31.00   Max.   :366.0   Max.   :2020  
+##                                                                 
+##  decade_label             season        co2_ppm     
+##  Length:18584       Hiver    :4572   Min.   :327.1  
+##  Class :character   Printemps:4692   1st Qu.:353.1  
+##  Mode  :character   Été      :4692   Median :371.6  
+##                     Automne  :4628   Mean   :374.9  
+##                                      3rd Qu.:396.9  
+##                                      Max.   :431.2  
+##                                      NA's   :2999
+\end{verbatim}
+
+\section{Manipulations avec
+Tidyverse}\label{manipulations-avec-tidyverse}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\CommentTok{\# 1. Calcul des anomalies de température}
+\NormalTok{ref\_period\_mean }\OtherTok{\textless{}{-}}\NormalTok{ meteo\_data }\SpecialCharTok{\%\textgreater{}\%}
+  \FunctionTok{summarise}\NormalTok{(}\AttributeTok{mean\_ref =} \FunctionTok{mean}\NormalTok{(temp\_c, }\AttributeTok{na.rm =} \ConstantTok{TRUE}\NormalTok{)) }\SpecialCharTok{\%\textgreater{}\%}
+  \FunctionTok{pull}\NormalTok{(mean\_ref)}
+\NormalTok{meteo\_data }\OtherTok{\textless{}{-}}\NormalTok{ meteo\_data }\SpecialCharTok{\%\textgreater{}\%}
+  \FunctionTok{mutate}\NormalTok{(}\AttributeTok{anomaly =}\NormalTok{ temp\_c }\SpecialCharTok{{-}}\NormalTok{ ref\_period\_mean)}
+\CommentTok{\# 2. Identification des jours de chaleur extrême}
+\NormalTok{seuil }\OtherTok{\textless{}{-}} \FunctionTok{quantile}\NormalTok{(meteo\_data}\SpecialCharTok{$}\NormalTok{temp\_c, }\FloatTok{0.95}\NormalTok{, }\AttributeTok{na.rm =} \ConstantTok{TRUE}\NormalTok{)}
+\NormalTok{extreme\_days }\OtherTok{\textless{}{-}}\NormalTok{ meteo\_data }\SpecialCharTok{\%\textgreater{}\%}
+  \FunctionTok{filter}\NormalTok{(temp\_c }\SpecialCharTok{\textgreater{}}\NormalTok{ seuil) }\SpecialCharTok{\%\textgreater{}\%}
+  \FunctionTok{select}\NormalTok{(date, temp\_c, season, year) }\SpecialCharTok{\%\textgreater{}\%}
+  \FunctionTok{arrange}\NormalTok{(}\FunctionTok{desc}\NormalTok{(temp\_c))}
+\CommentTok{\# 3. Agrégation annuelle}
+\NormalTok{annual\_stats }\OtherTok{\textless{}{-}}\NormalTok{ meteo\_data }\SpecialCharTok{\%\textgreater{}\%}
+  \FunctionTok{group\_by}\NormalTok{(year) }\SpecialCharTok{\%\textgreater{}\%}
+  \FunctionTok{summarise}\NormalTok{(}
+    \AttributeTok{avg\_temp =} \FunctionTok{mean}\NormalTok{(temp\_c, }\AttributeTok{na.rm =} \ConstantTok{TRUE}\NormalTok{),}
+    \AttributeTok{max\_temp =} \FunctionTok{max}\NormalTok{(temp\_c, }\AttributeTok{na.rm =} \ConstantTok{TRUE}\NormalTok{),}
+    \AttributeTok{min\_temp =} \FunctionTok{min}\NormalTok{(temp\_c, }\AttributeTok{na.rm =} \ConstantTok{TRUE}\NormalTok{),}
+    \AttributeTok{avg\_co2 =} \FunctionTok{mean}\NormalTok{(co2\_ppm, }\AttributeTok{na.rm =} \ConstantTok{TRUE}\NormalTok{),}
+    \AttributeTok{n\_extreme\_days =} \FunctionTok{sum}\NormalTok{(temp\_c }\SpecialCharTok{\textgreater{}}\NormalTok{ seuil, }\AttributeTok{na.rm =} \ConstantTok{TRUE}\NormalTok{)}
+\NormalTok{  ) }\SpecialCharTok{\%\textgreater{}\%}
+  \FunctionTok{mutate}\NormalTok{(}\AttributeTok{decade =} \FunctionTok{floor}\NormalTok{(year }\SpecialCharTok{/} \DecValTok{10}\NormalTok{) }\SpecialCharTok{*} \DecValTok{10}\NormalTok{)}
+\CommentTok{\# Affichage des 5 années les plus chaudes}
+\CommentTok{\# Affichage des 5 années les plus chaudes}
+\NormalTok{annual\_stats }\SpecialCharTok{\%\textgreater{}\%}
+  \FunctionTok{arrange}\NormalTok{(}\FunctionTok{desc}\NormalTok{(avg\_temp)) }\SpecialCharTok{\%\textgreater{}\%}
+  \FunctionTok{head}\NormalTok{(}\DecValTok{5}\NormalTok{) }\SpecialCharTok{\%\textgreater{}\%}
+  \FunctionTok{select}\NormalTok{(year, avg\_temp, max\_temp, min\_temp, avg\_co2, n\_extreme\_days) }\SpecialCharTok{\%\textgreater{}\%}
+  \FunctionTok{mutate}\NormalTok{(}
+    \AttributeTok{avg\_temp =} \FunctionTok{round}\NormalTok{(avg\_temp, }\DecValTok{2}\NormalTok{),}
+    \AttributeTok{max\_temp =} \FunctionTok{round}\NormalTok{(max\_temp, }\DecValTok{2}\NormalTok{),}
+    \AttributeTok{min\_temp =} \FunctionTok{round}\NormalTok{(min\_temp, }\DecValTok{2}\NormalTok{),}
+    \AttributeTok{avg\_co2 =} \FunctionTok{round}\NormalTok{(avg\_co2, }\DecValTok{1}\NormalTok{)}
+\NormalTok{  ) }\SpecialCharTok{\%\textgreater{}\%}
+  \FunctionTok{rename}\NormalTok{(}
+    \StringTok{"Année"} \OtherTok{=}\NormalTok{ year,}
+    \StringTok{"Temp. Moyenne (°C)"} \OtherTok{=}\NormalTok{ avg\_temp,}
+    \StringTok{"Temp. Max (°C)"} \OtherTok{=}\NormalTok{ max\_temp,}
+    \StringTok{"Temp. Min (°C)"} \OtherTok{=}\NormalTok{ min\_temp,}
+    \StringTok{"CO2 Moyen (ppm)"} \OtherTok{=}\NormalTok{ avg\_co2,}
+    \StringTok{"Jours Extrêmes"} \OtherTok{=}\NormalTok{ n\_extreme\_days}
+\NormalTok{  ) }\SpecialCharTok{\%\textgreater{}\%}
+  \FunctionTok{kable}\NormalTok{(}\AttributeTok{caption =} \StringTok{"\textless{}span style=\textquotesingle{}color:\#2c3e50; font{-}size:16px; font{-}weight:bold;\textquotesingle{}\textgreater{}Les 5 années les plus chaudes en Tunisie (1975{-}2025)\textless{}/span\textgreater{}"}\NormalTok{, }\AttributeTok{escape =} \ConstantTok{FALSE}\NormalTok{) }\SpecialCharTok{\%\textgreater{}\%}
+  \FunctionTok{kable\_styling}\NormalTok{(}
+    \AttributeTok{bootstrap\_options =} \FunctionTok{c}\NormalTok{(}\StringTok{"striped"}\NormalTok{, }\StringTok{"hover"}\NormalTok{, }\StringTok{"condensed"}\NormalTok{, }\StringTok{"responsive"}\NormalTok{),}
+    \AttributeTok{full\_width =} \ConstantTok{FALSE}\NormalTok{,}
+    \AttributeTok{position =} \StringTok{"center"}\NormalTok{,}
+    \AttributeTok{font\_size =} \DecValTok{14}
+\NormalTok{  ) }\SpecialCharTok{\%\textgreater{}\%}
+  \FunctionTok{row\_spec}\NormalTok{(}\DecValTok{0}\NormalTok{, }\AttributeTok{bold =} \ConstantTok{TRUE}\NormalTok{, }\AttributeTok{color =} \StringTok{"white"}\NormalTok{, }\AttributeTok{background =} \StringTok{"\#2c3e50"}\NormalTok{) }\SpecialCharTok{\%\textgreater{}\%}
+  \FunctionTok{column\_spec}\NormalTok{(}\DecValTok{1}\NormalTok{, }\AttributeTok{bold =} \ConstantTok{TRUE}\NormalTok{, }\AttributeTok{color =} \StringTok{"\#c0392b"}\NormalTok{)}
+\end{Highlighting}
+\end{Shaded}
+
+\begingroup\fontsize{14}{16}\selectfont
+
+\begin{longtable}[t]{>{}rrrrrr}
+\caption{\label{tab:tidyverse}<span style='color:#2c3e50; font-size:16px; font-weight:bold;'>Les 5 années les plus chaudes en Tunisie (1975-2025)</span>}\\
+\toprule
+\cellcolor[HTML]{2c3e50}{\textcolor{white}{\textbf{Année}}} & \cellcolor[HTML]{2c3e50}{\textcolor{white}{\textbf{Temp. Moyenne (°C)}}} & \cellcolor[HTML]{2c3e50}{\textcolor{white}{\textbf{Temp. Max (°C)}}} & \cellcolor[HTML]{2c3e50}{\textcolor{white}{\textbf{Temp. Min (°C)}}} & \cellcolor[HTML]{2c3e50}{\textcolor{white}{\textbf{CO2 Moyen (ppm)}}} & \cellcolor[HTML]{2c3e50}{\textcolor{white}{\textbf{Jours Extrêmes}}}\\
+\midrule
+\textcolor[HTML]{c0392b}{\textbf{2025}} & 19.80 & 31.69 & 7.75 & 427.5 & 27\\
+\textcolor[HTML]{c0392b}{\textbf{2024}} & 19.21 & 30.21 & 7.46 & 424.7 & 44\\
+\textcolor[HTML]{c0392b}{\textbf{2022}} & 18.85 & 32.45 & 6.42 & 418.5 & 50\\
+\textcolor[HTML]{c0392b}{\textbf{2021}} & 18.81 & 31.05 & 6.19 & 416.4 & 54\\
+\textcolor[HTML]{c0392b}{\textbf{2023}} & 18.69 & 32.72 & 4.87 & 421.2 & 34\\
+\bottomrule
+\end{longtable}
+\endgroup{}
+
+\section{Analyses Statistiques}\label{analyses-statistiques}
+
+Analysons la corrélation entre la hausse du CO2 et la température
+moyenne annuelle.
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\CommentTok{\# Modèle linéaire simple}
+\NormalTok{model\_lm }\OtherTok{\textless{}{-}} \FunctionTok{lm}\NormalTok{(avg\_temp }\SpecialCharTok{\textasciitilde{}}\NormalTok{ avg\_co2, }\AttributeTok{data =}\NormalTok{ annual\_stats)}
+\NormalTok{summary\_model }\OtherTok{\textless{}{-}} \FunctionTok{summary}\NormalTok{(model\_lm)}
+
+\CommentTok{\# Régression linéaire : température en fonction du temps}
+\NormalTok{model\_trend }\OtherTok{\textless{}{-}} \FunctionTok{lm}\NormalTok{(avg\_temp }\SpecialCharTok{\textasciitilde{}}\NormalTok{ year, }\AttributeTok{data =}\NormalTok{ annual\_stats)}
+\NormalTok{summary\_trend }\OtherTok{\textless{}{-}} \FunctionTok{summary}\NormalTok{(model\_trend)}
+
+\CommentTok{\# Extraction des statistiques pour la conclusion}
+\NormalTok{slope }\OtherTok{\textless{}{-}} \FunctionTok{coef}\NormalTok{(model\_trend)[}\StringTok{"year"}\NormalTok{]}
+\NormalTok{correlation\_temp\_co2 }\OtherTok{\textless{}{-}} \FunctionTok{cor}\NormalTok{(annual\_stats}\SpecialCharTok{$}\NormalTok{avg\_temp, annual\_stats}\SpecialCharTok{$}\NormalTok{avg\_co2, }\AttributeTok{use =} \StringTok{"complete.obs"}\NormalTok{)}
+
+\FunctionTok{summary}\NormalTok{(model\_trend)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+## 
+## Call:
+## lm(formula = avg_temp ~ year, data = annual_stats)
+## 
+## Residuals:
+##      Min       1Q   Median       3Q      Max 
+## -0.68857 -0.26183 -0.01496  0.25659  1.03621 
+## 
+## Coefficients:
+##              Estimate Std. Error t value Pr(>|t|)    
+## (Intercept) -68.20422    7.64073  -8.926 7.59e-12 ***
+## year          0.04295    0.00382  11.242 3.58e-15 ***
+## ---
+## Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1
+## 
+## Residual standard error: 0.4016 on 49 degrees of freedom
+## Multiple R-squared:  0.7206, Adjusted R-squared:  0.7149 
+## F-statistic: 126.4 on 1 and 49 DF,  p-value: 3.582e-15
+\end{verbatim}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{summary}\NormalTok{(model\_lm)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+## 
+## Call:
+## lm(formula = avg_temp ~ avg_co2, data = annual_stats)
+## 
+## Residuals:
+##      Min       1Q   Median       3Q      Max 
+## -0.71921 -0.28741  0.00098  0.29944  0.88043 
+## 
+## Coefficients:
+##             Estimate Std. Error t value Pr(>|t|)    
+## (Intercept) 9.198791   0.758390   12.13 2.28e-16 ***
+## avg_co2     0.022745   0.002025   11.23 3.71e-15 ***
+## ---
+## Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1
+## 
+## Residual standard error: 0.4019 on 49 degrees of freedom
+## Multiple R-squared:  0.7202, Adjusted R-squared:  0.7145 
+## F-statistic: 126.1 on 1 and 49 DF,  p-value: 3.706e-15
+\end{verbatim}
+
+\textbf{Interprétation :} Une corrélation positive significative
+indiquerait que les années avec des concentrations de CO2 plus élevées
+tendent à être plus chaudes.
+
+\section{Visualisations}\label{visualisations}
+
+\subsection{Visualisation 1:Variations Décennales
+Superposées}\label{visualisation-1variations-duxe9cennales-superposuxe9es}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\CommentTok{\# Calcul des moyennes journalières lissées par décennie}
+\NormalTok{daily\_decade\_avg }\OtherTok{\textless{}{-}}\NormalTok{ meteo\_data }\SpecialCharTok{\%\textgreater{}\%}
+  \FunctionTok{group\_by}\NormalTok{(decade\_label, day\_of\_year) }\SpecialCharTok{\%\textgreater{}\%}
+  \FunctionTok{summarise}\NormalTok{(}\AttributeTok{mean\_temp =} \FunctionTok{mean}\NormalTok{(temp\_c, }\AttributeTok{na.rm =} \ConstantTok{TRUE}\NormalTok{), }\AttributeTok{.groups =} \StringTok{"drop"}\NormalTok{)}
+\FunctionTok{ggplot}\NormalTok{(daily\_decade\_avg, }\FunctionTok{aes}\NormalTok{(}
+  \AttributeTok{x =}\NormalTok{ day\_of\_year, }\AttributeTok{y =}\NormalTok{ mean\_temp, }\AttributeTok{color =}\NormalTok{ decade\_label,}
+  \AttributeTok{group =}\NormalTok{ decade\_label}
+\NormalTok{)) }\SpecialCharTok{+}
+  \FunctionTok{geom\_smooth}\NormalTok{(}\AttributeTok{method =} \StringTok{"gam"}\NormalTok{, }\AttributeTok{formula =}\NormalTok{ y }\SpecialCharTok{\textasciitilde{}} \FunctionTok{s}\NormalTok{(x, }\AttributeTok{bs =} \StringTok{"cs"}\NormalTok{), }\AttributeTok{se =} \ConstantTok{FALSE}\NormalTok{, }\AttributeTok{size =} \DecValTok{1}\NormalTok{, }\AttributeTok{alpha =} \FloatTok{0.8}\NormalTok{) }\SpecialCharTok{+}
+  \CommentTok{\# Mettre en évidence la dernière décennie}
+  \FunctionTok{geom\_smooth}\NormalTok{(}
+    \AttributeTok{data =} \FunctionTok{filter}\NormalTok{(daily\_decade\_avg, decade\_label }\SpecialCharTok{==} \StringTok{"2020s"}\NormalTok{),}
+    \AttributeTok{method =} \StringTok{"gam"}\NormalTok{, }\AttributeTok{formula =}\NormalTok{ y }\SpecialCharTok{\textasciitilde{}} \FunctionTok{s}\NormalTok{(x, }\AttributeTok{bs =} \StringTok{"cs"}\NormalTok{), }\AttributeTok{se =} \ConstantTok{FALSE}\NormalTok{,}
+    \AttributeTok{size =} \FloatTok{1.5}\NormalTok{, }\AttributeTok{color =} \StringTok{"\#d35400"}
+\NormalTok{  ) }\SpecialCharTok{+}
+  \FunctionTok{scale\_color\_viridis\_d}\NormalTok{(}\AttributeTok{option =} \StringTok{"plasma"}\NormalTok{, }\AttributeTok{name =} \StringTok{"Décennie"}\NormalTok{, }\AttributeTok{direction =} \SpecialCharTok{{-}}\DecValTok{1}\NormalTok{) }\SpecialCharTok{+}
+  \FunctionTok{labs}\NormalTok{(}
+    \AttributeTok{title =} \StringTok{"Comparaison des Cycles de Température par Décennie"}\NormalTok{,}
+    \AttributeTok{subtitle =} \StringTok{"Lissage des températures journalières moyennes (1975{-}2025)"}\NormalTok{,}
+    \AttributeTok{x =} \StringTok{"Jour de l\textquotesingle{}année"}\NormalTok{,}
+    \AttributeTok{y =} \StringTok{"Température Moyenne (°C)"}\NormalTok{,}
+    \AttributeTok{caption =} \StringTok{"Source: ERA5 Reanalysis"}
+\NormalTok{  ) }\SpecialCharTok{+}
+\NormalTok{  theme\_climate}
+\end{Highlighting}
+\end{Shaded}
+
+\pandocbounded{\includegraphics[keepaspectratio]{projet-R-changement-climatique_files/figure-latex/viz_decades-1.pdf}}
+
+\subsection{Visualisation 2 : Évolution Temporelle des
+Températures}\label{visualisation-2-uxe9volution-temporelle-des-tempuxe9ratures}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{ggplot}\NormalTok{(annual\_stats, }\FunctionTok{aes}\NormalTok{(}\AttributeTok{x =}\NormalTok{ year, }\AttributeTok{y =}\NormalTok{ avg\_temp)) }\SpecialCharTok{+}
+  \CommentTok{\# Zone de confiance pour la tendance (optionnel, ici via geom\_smooth)}
+  \FunctionTok{geom\_smooth}\NormalTok{(}\AttributeTok{method =} \StringTok{"lm"}\NormalTok{, }\AttributeTok{formula =}\NormalTok{ y }\SpecialCharTok{\textasciitilde{}}\NormalTok{ x, }\AttributeTok{se =} \ConstantTok{TRUE}\NormalTok{, }\AttributeTok{fill =} \StringTok{"\#e74c3c"}\NormalTok{, }\AttributeTok{alpha =} \FloatTok{0.1}\NormalTok{, }\AttributeTok{color =} \ConstantTok{NA}\NormalTok{) }\SpecialCharTok{+}
+  \CommentTok{\# Température moyenne annuelle}
+  \FunctionTok{geom\_line}\NormalTok{(}\AttributeTok{color =} \StringTok{"\#e74c3c"}\NormalTok{, }\AttributeTok{size =} \FloatTok{1.2}\NormalTok{) }\SpecialCharTok{+}
+  \FunctionTok{geom\_point}\NormalTok{(}\AttributeTok{color =} \StringTok{"\#c0392b"}\NormalTok{, }\AttributeTok{size =} \DecValTok{2}\NormalTok{) }\SpecialCharTok{+}
+  \CommentTok{\# Tendance linéaire}
+  \FunctionTok{geom\_smooth}\NormalTok{(}\AttributeTok{method =} \StringTok{"lm"}\NormalTok{, }\AttributeTok{formula =}\NormalTok{ y }\SpecialCharTok{\textasciitilde{}}\NormalTok{ x, }\AttributeTok{se =} \ConstantTok{FALSE}\NormalTok{, }\AttributeTok{color =} \StringTok{"\#2c3e50"}\NormalTok{, }\AttributeTok{linetype =} \StringTok{"dashed"}\NormalTok{) }\SpecialCharTok{+}
+  \FunctionTok{labs}\NormalTok{(}
+    \AttributeTok{title =} \StringTok{"Évolution des Températures Moyennes Annuelles"}\NormalTok{,}
+    \AttributeTok{subtitle =} \StringTok{"Tendance au réchauffement observée sur 50 ans"}\NormalTok{,}
+    \AttributeTok{x =} \StringTok{"Année"}\NormalTok{,}
+    \AttributeTok{y =} \StringTok{"Température moyenne (°C)"}\NormalTok{,}
+    \AttributeTok{caption =} \StringTok{"La ligne pointillée représente la tendance linéaire."}
+\NormalTok{  ) }\SpecialCharTok{+}
+\NormalTok{  theme\_climate}
+\end{Highlighting}
+\end{Shaded}
+
+\pandocbounded{\includegraphics[keepaspectratio]{projet-R-changement-climatique_files/figure-latex/viz_evolution_temp-1.pdf}}
+
+\subsection{Visualisation 3 : Évolution du
+CO2}\label{visualisation-3-uxe9volution-du-co2}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{ggplot}\NormalTok{(annual\_stats, }\FunctionTok{aes}\NormalTok{(}\AttributeTok{x =}\NormalTok{ year, }\AttributeTok{y =}\NormalTok{ avg\_co2)) }\SpecialCharTok{+}
+  \FunctionTok{geom\_area}\NormalTok{(}\AttributeTok{fill =} \StringTok{"\#3498db"}\NormalTok{, }\AttributeTok{alpha =} \FloatTok{0.1}\NormalTok{) }\SpecialCharTok{+}
+  \FunctionTok{geom\_line}\NormalTok{(}\AttributeTok{color =} \StringTok{"\#2980b9"}\NormalTok{, }\AttributeTok{size =} \FloatTok{1.2}\NormalTok{) }\SpecialCharTok{+}
+  \FunctionTok{geom\_smooth}\NormalTok{(}\AttributeTok{method =} \StringTok{"lm"}\NormalTok{, }\AttributeTok{formula =}\NormalTok{ y }\SpecialCharTok{\textasciitilde{}}\NormalTok{ x, }\AttributeTok{se =} \ConstantTok{FALSE}\NormalTok{, }\AttributeTok{color =} \StringTok{"\#2c3e50"}\NormalTok{, }\AttributeTok{linetype =} \StringTok{"dashed"}\NormalTok{) }\SpecialCharTok{+}
+  \FunctionTok{labs}\NormalTok{(}
+    \AttributeTok{title =} \StringTok{"Évolution de la Concentration de CO2"}\NormalTok{,}
+    \AttributeTok{subtitle =} \StringTok{"Augmentation constante mesurée à Mauna Loa"}\NormalTok{,}
+    \AttributeTok{x =} \StringTok{"Année"}\NormalTok{,}
+    \AttributeTok{y =} \StringTok{"Concentration de CO2 (ppm)"}
+\NormalTok{  ) }\SpecialCharTok{+}
+\NormalTok{  theme\_climate}
+\end{Highlighting}
+\end{Shaded}
+
+\pandocbounded{\includegraphics[keepaspectratio]{projet-R-changement-climatique_files/figure-latex/viz_evolution_co2-1.pdf}}
+
+\subsection{Visualisation 4 : Graphique à Double Axe (Température +
+CO2)}\label{visualisation-4-graphique-uxe0-double-axe-tempuxe9rature-co2}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\CommentTok{\# Calcul du coefficient de mise à l\textquotesingle{}échelle}
+\NormalTok{coef\_scale }\OtherTok{\textless{}{-}} \FunctionTok{max}\NormalTok{(annual\_stats}\SpecialCharTok{$}\NormalTok{avg\_co2, }\AttributeTok{na.rm =} \ConstantTok{TRUE}\NormalTok{) }\SpecialCharTok{/} \FunctionTok{max}\NormalTok{(annual\_stats}\SpecialCharTok{$}\NormalTok{avg\_temp, }\AttributeTok{na.rm =} \ConstantTok{TRUE}\NormalTok{)}
+
+\CommentTok{\# Couleurs définies}
+\NormalTok{col\_temp }\OtherTok{\textless{}{-}} \StringTok{"\#c0392b"}
+\NormalTok{col\_co2 }\OtherTok{\textless{}{-}} \StringTok{"\#2980b9"}
+
+\FunctionTok{ggplot}\NormalTok{(annual\_stats, }\FunctionTok{aes}\NormalTok{(}\AttributeTok{x =}\NormalTok{ year)) }\SpecialCharTok{+}
+  \CommentTok{\# Axe gauche : Température}
+  \FunctionTok{geom\_line}\NormalTok{(}\FunctionTok{aes}\NormalTok{(}\AttributeTok{y =}\NormalTok{ avg\_temp), }\AttributeTok{color =}\NormalTok{ col\_temp, }\AttributeTok{size =} \FloatTok{1.2}\NormalTok{) }\SpecialCharTok{+}
+  \CommentTok{\# Axe droit : CO2 (transformé)}
+  \FunctionTok{geom\_line}\NormalTok{(}\FunctionTok{aes}\NormalTok{(}\AttributeTok{y =}\NormalTok{ avg\_co2 }\SpecialCharTok{/}\NormalTok{ coef\_scale), }\AttributeTok{color =}\NormalTok{ col\_co2, }\AttributeTok{size =} \FloatTok{1.2}\NormalTok{, }\AttributeTok{linetype =} \StringTok{"solid"}\NormalTok{) }\SpecialCharTok{+}
+  \FunctionTok{scale\_y\_continuous}\NormalTok{(}
+    \AttributeTok{name =} \StringTok{"Température (°C)"}\NormalTok{,}
+    \AttributeTok{sec.axis =} \FunctionTok{sec\_axis}\NormalTok{(}\SpecialCharTok{\textasciitilde{}}\NormalTok{ . }\SpecialCharTok{*}\NormalTok{ coef\_scale, }\AttributeTok{name =} \StringTok{"CO2 (ppm)"}\NormalTok{)}
+\NormalTok{  ) }\SpecialCharTok{+}
+  \FunctionTok{labs}\NormalTok{(}
+    \AttributeTok{title =} \StringTok{"Corrélation Température et CO2"}\NormalTok{,}
+    \AttributeTok{subtitle =} \StringTok{"Superposition des tendances annuelles"}\NormalTok{,}
+    \AttributeTok{x =} \StringTok{"Année"}
+\NormalTok{  ) }\SpecialCharTok{+}
+\NormalTok{  theme\_climate }\SpecialCharTok{+}
+  \FunctionTok{theme}\NormalTok{(}
+    \AttributeTok{axis.title.y =} \FunctionTok{element\_text}\NormalTok{(}\AttributeTok{color =}\NormalTok{ col\_temp, }\AttributeTok{face =} \StringTok{"bold"}\NormalTok{),}
+    \AttributeTok{axis.text.y =} \FunctionTok{element\_text}\NormalTok{(}\AttributeTok{color =}\NormalTok{ col\_temp),}
+    \AttributeTok{axis.title.y.right =} \FunctionTok{element\_text}\NormalTok{(}\AttributeTok{color =}\NormalTok{ col\_co2, }\AttributeTok{face =} \StringTok{"bold"}\NormalTok{, }\AttributeTok{angle =} \DecValTok{90}\NormalTok{),}
+    \AttributeTok{axis.text.y.right =} \FunctionTok{element\_text}\NormalTok{(}\AttributeTok{color =}\NormalTok{ col\_co2)}
+\NormalTok{  )}
+\end{Highlighting}
+\end{Shaded}
+
+\pandocbounded{\includegraphics[keepaspectratio]{projet-R-changement-climatique_files/figure-latex/viz_double_axe-1.pdf}}
+
+\subsection{Visualisation 5 : Boxplots par Saison et
+Décennie}\label{visualisation-5-boxplots-par-saison-et-duxe9cennie}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{ggplot}\NormalTok{(meteo\_data, }\FunctionTok{aes}\NormalTok{(}\AttributeTok{x =}\NormalTok{ season, }\AttributeTok{y =}\NormalTok{ temp\_c, }\AttributeTok{fill =}\NormalTok{ decade\_label)) }\SpecialCharTok{+}
+  \FunctionTok{geom\_boxplot}\NormalTok{(}\AttributeTok{alpha =} \FloatTok{0.9}\NormalTok{, }\AttributeTok{outlier.shape =} \DecValTok{21}\NormalTok{, }\AttributeTok{outlier.size =} \DecValTok{1}\NormalTok{, }\AttributeTok{outlier.fill =} \StringTok{"white"}\NormalTok{, }\AttributeTok{size =} \FloatTok{0.3}\NormalTok{) }\SpecialCharTok{+}
+  \FunctionTok{scale\_fill\_viridis\_d}\NormalTok{(}\AttributeTok{option =} \StringTok{"mako"}\NormalTok{, }\AttributeTok{name =} \StringTok{"Décennie"}\NormalTok{, }\AttributeTok{begin =} \FloatTok{0.3}\NormalTok{, }\AttributeTok{end =} \FloatTok{0.9}\NormalTok{) }\SpecialCharTok{+}
+  \FunctionTok{labs}\NormalTok{(}
+    \AttributeTok{title =} \StringTok{"Distribution des Températures par Saison"}\NormalTok{,}
+    \AttributeTok{subtitle =} \StringTok{"Évolution de la distribution décennie par décennie"}\NormalTok{,}
+    \AttributeTok{x =} \StringTok{""}\NormalTok{,}
+    \AttributeTok{y =} \StringTok{"Température (°C)"}
+\NormalTok{  ) }\SpecialCharTok{+}
+\NormalTok{  theme\_climate }\SpecialCharTok{+}
+  \FunctionTok{theme}\NormalTok{(}
+    \AttributeTok{legend.position =} \StringTok{"right"}\NormalTok{,}
+    \AttributeTok{axis.text.x =} \FunctionTok{element\_text}\NormalTok{(}\AttributeTok{face =} \StringTok{"bold"}\NormalTok{, }\AttributeTok{size =} \DecValTok{11}\NormalTok{)}
+\NormalTok{  )}
+\end{Highlighting}
+\end{Shaded}
+
+\pandocbounded{\includegraphics[keepaspectratio]{projet-R-changement-climatique_files/figure-latex/viz_boxplot_saison-1.pdf}}
+
+\subsection{Visualisation 6 : Scatter Plot Température vs
+CO2}\label{visualisation-6-scatter-plot-tempuxe9rature-vs-co2}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{ggplot}\NormalTok{(annual\_stats, }\FunctionTok{aes}\NormalTok{(}\AttributeTok{x =}\NormalTok{ avg\_co2, }\AttributeTok{y =}\NormalTok{ avg\_temp)) }\SpecialCharTok{+}
+  \FunctionTok{geom\_smooth}\NormalTok{(}\AttributeTok{method =} \StringTok{"lm"}\NormalTok{, }\AttributeTok{formula =}\NormalTok{ y }\SpecialCharTok{\textasciitilde{}}\NormalTok{ x, }\AttributeTok{se =} \ConstantTok{TRUE}\NormalTok{, }\AttributeTok{color =} \StringTok{"\#7f8c8d"}\NormalTok{, }\AttributeTok{fill =} \StringTok{"\#bdc3c7"}\NormalTok{, }\AttributeTok{alpha =} \FloatTok{0.3}\NormalTok{) }\SpecialCharTok{+}
+  \FunctionTok{geom\_point}\NormalTok{(}\FunctionTok{aes}\NormalTok{(}\AttributeTok{fill =}\NormalTok{ year), }\AttributeTok{shape =} \DecValTok{21}\NormalTok{, }\AttributeTok{size =} \DecValTok{5}\NormalTok{, }\AttributeTok{color =} \StringTok{"white"}\NormalTok{, }\AttributeTok{stroke =} \DecValTok{1}\NormalTok{) }\SpecialCharTok{+}
+  \FunctionTok{scale\_fill\_viridis\_c}\NormalTok{(}\AttributeTok{option =} \StringTok{"plasma"}\NormalTok{, }\AttributeTok{name =} \StringTok{"Année"}\NormalTok{, }\AttributeTok{direction =} \DecValTok{1}\NormalTok{) }\SpecialCharTok{+}
+  \FunctionTok{labs}\NormalTok{(}
+    \AttributeTok{title =} \StringTok{"Relation Température vs CO2"}\NormalTok{,}
+    \AttributeTok{subtitle =} \StringTok{"Chaque point représente une année moyenne"}\NormalTok{,}
+    \AttributeTok{x =} \StringTok{"Concentration de CO2 (ppm)"}\NormalTok{,}
+    \AttributeTok{y =} \StringTok{"Température Moyenne (°C)"}
+\NormalTok{  ) }\SpecialCharTok{+}
+\NormalTok{  theme\_climate }\SpecialCharTok{+}
+  \FunctionTok{theme}\NormalTok{(}
+    \AttributeTok{legend.position =} \StringTok{"right"}\NormalTok{,}
+    \AttributeTok{legend.key.height =} \FunctionTok{unit}\NormalTok{(}\FloatTok{1.5}\NormalTok{, }\StringTok{"cm"}\NormalTok{)}
+\NormalTok{  )}
+\end{Highlighting}
+\end{Shaded}
+
+\pandocbounded{\includegraphics[keepaspectratio]{projet-R-changement-climatique_files/figure-latex/viz_scatter_co2-1.pdf}}
+
+\section{Interprétation et
+Conclusion}\label{interpruxe9tation-et-conclusion}
+
+Cette analyse des données climatiques pour la Tunisie sur la période
+1975-2025 met en évidence plusieurs points clés :
+
+\subsection{Tendances Thermiques}\label{tendances-thermiques}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\CommentTok{\# Calcul des statistiques décennales pour la conclusion}
+\NormalTok{stats\_decennales }\OtherTok{\textless{}{-}}\NormalTok{ meteo\_data }\SpecialCharTok{\%\textgreater{}\%}
+  \FunctionTok{group\_by}\NormalTok{(decade\_label) }\SpecialCharTok{\%\textgreater{}\%}
+  \FunctionTok{summarise}\NormalTok{(}\AttributeTok{Moyenne =} \FunctionTok{mean}\NormalTok{(temp\_c, }\AttributeTok{na.rm =} \ConstantTok{TRUE}\NormalTok{))}
+
+\CommentTok{\# Calcul des variations entre première et dernière décennie}
+\NormalTok{premiere\_decennie }\OtherTok{\textless{}{-}}\NormalTok{ stats\_decennales }\SpecialCharTok{\%\textgreater{}\%}
+  \FunctionTok{filter}\NormalTok{(decade\_label }\SpecialCharTok{==} \StringTok{"1980s"}\NormalTok{) }\SpecialCharTok{\%\textgreater{}\%}
+  \FunctionTok{pull}\NormalTok{(Moyenne)}
+\NormalTok{derniere\_decennie }\OtherTok{\textless{}{-}}\NormalTok{ stats\_decennales }\SpecialCharTok{\%\textgreater{}\%}
+  \FunctionTok{filter}\NormalTok{(decade\_label }\SpecialCharTok{==} \StringTok{"2020s"}\NormalTok{) }\SpecialCharTok{\%\textgreater{}\%}
+  \FunctionTok{pull}\NormalTok{(Moyenne)}
+\NormalTok{variation\_totale }\OtherTok{\textless{}{-}}\NormalTok{ derniere\_decennie }\SpecialCharTok{{-}}\NormalTok{ premiere\_decennie}
+
+\FunctionTok{cat}\NormalTok{(}
+  \StringTok{"Variation de température entre 1980s et 2020s:"}\NormalTok{,}
+  \FunctionTok{round}\NormalTok{(variation\_totale, }\DecValTok{2}\NormalTok{), }\StringTok{"°C}\SpecialCharTok{\textbackslash{}n}\StringTok{"}
+\NormalTok{)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+## Variation de température entre 1980s et 2020s: 1.81 °C
+\end{verbatim}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{cat}\NormalTok{(}\StringTok{"Taux de réchauffement moyen:"}\NormalTok{, }\FunctionTok{round}\NormalTok{(slope, }\DecValTok{4}\NormalTok{), }\StringTok{"°C/an}\SpecialCharTok{\textbackslash{}n}\StringTok{"}\NormalTok{)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+## Taux de réchauffement moyen: 0.0429 °C/an
+\end{verbatim}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{cat}\NormalTok{(}\StringTok{"Soit"}\NormalTok{, }\FunctionTok{round}\NormalTok{(slope }\SpecialCharTok{*} \DecValTok{10}\NormalTok{, }\DecValTok{2}\NormalTok{), }\StringTok{"°C par décennie}\SpecialCharTok{\textbackslash{}n}\StringTok{"}\NormalTok{)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+## Soit 0.43 °C par décennie
+\end{verbatim}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{cat}\NormalTok{(}\StringTok{"Corrélation Température{-}CO2:"}\NormalTok{, }\FunctionTok{round}\NormalTok{(correlation\_temp\_co2, }\DecValTok{3}\NormalTok{), }\StringTok{"}\SpecialCharTok{\textbackslash{}n}\StringTok{"}\NormalTok{)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+## Corrélation Température-CO2: 0.849
+\end{verbatim}
+
+\subsection{Observations principales}\label{observations-principales}
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\item
+  \textbf{Réchauffement significatif} : La température moyenne a
+  augmenté de 1.81°C entre la première et la dernière décennie analysée.
+\item
+  \textbf{Tendance linéaire} : Le modèle de régression linéaire montre
+  une tendance au réchauffement de 0.0429°C par an, soit environ 0.43°C
+  par décennie.
+\item
+  \textbf{Corrélation avec le CO2} : Une corrélation forte (r = 0.849)
+  est observée entre l'augmentation des températures et la concentration
+  atmosphérique de CO2.
+\item
+  \textbf{Variations saisonnières} : Les analyses par saison montrent
+  que le réchauffement n'est pas uniforme, avec des variations plus
+  marquées en été.
+\item
+  \textbf{Superposition décennale} : Le graphique de superposition
+  révèle un déplacement progressif vers des températures plus élevées à
+  travers les décennies, particulièrement visible pendant les mois
+  d'été.
+\end{enumerate}
+
+\subsection{Limites \& améliorations
+possibles}\label{limites-amuxe9liorations-possibles}
+
+Malgré la qualité des données ERA5, cette étude présente plusieurs
+limites :
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Données ERA5} : il s'agit d'une réanalyse qui combine
+  observations de stations météorologiques, ballons-sondes et satellites
+  pour produire des séries climatiques complètes et cohérentes. Les
+  données ne sont donc pas des mesures directes et contiennent des
+  approximations.\\
+\item
+  \textbf{Moyenne spatiale} : j'ai utilisé une moyenne sur toute la
+  Tunisie, ce qui masque les différences régionales.\\
+\item
+  \textbf{Données de CO₂} : issues de la station globale de Mauna Loa,
+  donc pas représentatives localement.\\
+\item
+  \textbf{Modèles simples} : les modèles utilisés sont basiques et
+  d'autres variables climatiques n'ont pas été étudiées.
+\end{itemize}
+
+\textbf{Améliorations possibles} :\\
+- Analyse régionale pour capturer les variations locales.\\
+- Utilisation de modèles plus avancés.\\
+- Intégration d'autres variables climatiques (précipitations, vents,
+humidité\ldots).\\
+- Comparaison d'ERA5 avec les stations locales tunisiennes.\\
+- Prise en compte des incertitudes d'ERA5.
+
+\section{Sources des Données}\label{sources-des-donnuxe9es}
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Températures}: ERA5 hourly data on single levels
+
+  \begin{itemize}
+  \tightlist
+  \item
+    URL:\url{https://cds.climate.copernicus.eu/datasets/reanalysis-era5-single-levels?tab=overview}
+  \end{itemize}
+\item
+  \textbf{CO2}: NOAA Mauna Loa Observatory
+
+  \begin{itemize}
+  \tightlist
+  \item
+    URL: \url{https://gml.noaa.gov/ccgg/trends/data.html}
+  \end{itemize}
+\end{itemize}
+
+\end{document}
